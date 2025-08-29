@@ -961,6 +961,8 @@ function StudentDashboard({
                   currentUserId={user.id}
                   onUpvote={() => toggleVote(fb.id)}
                   onComment={(text) => addComment(fb.id, text)}
+                  canDelete={fb.authorId === user.id}
+                  onDelete={() => setDeleteId(fb.id)}
                 />
               ))}
             </div>
