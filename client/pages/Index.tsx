@@ -1318,6 +1318,15 @@ function AdminDashboard({
           </div>
         )}
       </div>
+      <DeleteConfirmModal
+        isOpen={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={() => {
+          if (!deleteId) return;
+          setFeedbacks(prev => prev.filter(f => f.id !== deleteId));
+          setDeleteId(null);
+        }}
+      />
     </div>
   );
 }
