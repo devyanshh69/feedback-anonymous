@@ -1225,6 +1225,8 @@ function AdminDashboard({
                   canModerate
                   onAccept={() => setStatus(fb.id, "accepted")}
                   onDeny={() => setStatus(fb.id, "denied")}
+                  canDelete
+                  onDelete={() => setDeleteId(fb.id)}
                 />
               ))}
             </main>
