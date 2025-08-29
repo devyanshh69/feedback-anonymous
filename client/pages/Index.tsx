@@ -657,22 +657,37 @@ function FeedbackCard({
         >
           <MessageSquare className="w-4 h-4" /> {fb.comments.length}
         </button>
-        {canModerate && (
+        {(canModerate || canDelete) && (
           <div className="ml-auto flex items-center gap-2">
-            <button
-              onClick={onAccept}
-              className="group relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-emerald-400/30 text-emerald-300 bg-emerald-500/15 hover:scale-[1.02] transition"
-            >
-              <span className="absolute inset-0 opacity-20 bg-shimmer-gradient bg-[length:200%_100%] group-hover:animate-shimmer" />
-              <CheckCircle2 className="w-4 h-4 relative" /> Accept
-            </button>
-            <button
-              onClick={onDeny}
-              className="group relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 bg-red-500/15 hover:scale-[1.02] transition"
-            >
-              <span className="absolute inset-0 opacity-20 bg-shimmer-gradient bg-[length:200%_100%] group-hover:animate-shimmer" />
-              <ShieldX className="w-4 h-4 relative" /> Deny
-            </button>
+            {canModerate && (
+              <>
+                <button
+                  onClick={onAccept}
+                  className="group relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-emerald-400/30 text-emerald-300 bg-emerald-500/15 hover:scale-[1.02] transition"
+                >
+                  <span className="absolute inset-0 opacity-20 bg-shimmer-gradient bg-[length:200%_100%] group-hover:animate-shimmer" />
+                  <CheckCircle2 className="w-4 h-4 relative" /> Accept
+                </button>
+                <button
+                  onClick={onDeny}
+                  className="group relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 bg-red-500/15 hover:scale-[1.02] transition"
+                >
+                  <span className="absolute inset-0 opacity-20 bg-shimmer-gradient bg-[length:200%_100%] group-hover:animate-shimmer" />
+                  <ShieldX className="w-4 h-4 relative" /> Deny
+                </button>
+              </>
+            )}
+            {canDelete && (
+              <button
+                onClick={onDelete}
+                className="group relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 bg-red-500/15 hover:scale-[1.02] transition"
+                aria-label="Delete feedback"
+                title="Delete feedback"
+              >
+                <span className="absolute inset-0 opacity-20 bg-shimmer-gradient bg-[length:200%_100%] group-hover:animate-shimmer" />
+                <Trash2 className="w-4 h-4 relative" /> Delete
+              </button>
+            )}
           </div>
         )}
       </div>
