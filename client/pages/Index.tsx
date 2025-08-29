@@ -1069,6 +1069,16 @@ function StudentDashboard({
           <User className="w-6 h-6" />
         </button>
       </nav>
+
+      <DeleteConfirmModal
+        isOpen={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={() => {
+          if (!deleteId) return;
+          setFeedbacks(prev => prev.filter(f => f.id !== deleteId));
+          setDeleteId(null);
+        }}
+      />
     </div>
   );
 }
