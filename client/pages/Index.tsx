@@ -786,6 +786,7 @@ function StudentDashboard({
   const [selCat, setSelCat] = useState<string>("faculty");
   const [customCat, setCustomCat] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     saveFeedbacks(feedbacks);
