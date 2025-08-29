@@ -18,6 +18,7 @@ import {
   LogOut,
   Eye,
   EyeOff,
+  Trash2,
 } from "lucide-react";
 import {
   ResponsiveContainer,
