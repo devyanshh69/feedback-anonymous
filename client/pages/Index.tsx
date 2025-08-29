@@ -588,6 +588,8 @@ function FeedbackCard({
   onAccept,
   onDeny,
   currentUserId,
+  canDelete,
+  onDelete,
 }: {
   fb: Feedback;
   canModerate?: boolean;
@@ -596,6 +598,8 @@ function FeedbackCard({
   onAccept?: () => void;
   onDeny?: () => void;
   currentUserId?: string;
+  canDelete?: boolean;
+  onDelete?: () => void;
 }) {
   const [showComments, setShowComments] = useState(false);
   const [text, setText] = useState("");
